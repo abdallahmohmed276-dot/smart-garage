@@ -2,7 +2,7 @@
 
 A garage occupancy counter on an ATmega8535, built and simulated in Proteus 8. Two buttons count cars in and out, a 7-segment display shows how many places are taken, and a green and a red LED show whether the garage still has a free space or is full.
 
-garage_system.cpp, the firmware that Proteus runs on the microcontroller.
+main.cpp, the firmware that Proteus runs on the microcontroller.
 
 ## Overview
 
@@ -15,7 +15,7 @@ garage_system.cpp, the firmware that Proteus runs on the microcontroller.
 
 The firmware disables the internal pull-ups on PORTD (`PORTD &= ~(1 << PD0)` and the same for PD1), so the external 10 k resistors are what hold the button pins low. A pressed button pulls its pin to +5 V, which is what the code reads as a press.
 
-The simulation is not a redrawing of the code: garage.DSN loads firmware.hex into the ATmega8535, and that hex is the PlatformIO build of garage_system.cpp. What Proteus runs is this source.
+The simulation is not a redrawing of the code: garage.DSN loads firmware.hex into the ATmega8535, and that hex is the PlatformIO build of main.cpp. What Proteus runs is this source.
 
 ## Pin map
 
@@ -70,7 +70,7 @@ The firmware in full: port setup, the two debounced button blocks, the BCD outpu
 
 | File | Description |
 | --- | --- |
-| garage_system.cpp | Firmware source, ATmega8535 at 1 MHz |
+| main.cpp | Firmware source, ATmega8535 at 1 MHz |
 | firmware.hex | Compiled firmware that Proteus loads into the MCU |
 | garage.DSN | Proteus 8 schematic and simulation |
 | garage.PWI | Proteus watch window layout |
